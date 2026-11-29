@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using System.Text;
 using _31241021234_NguyenTranBaoNhi.Extension;
 using _31241021234_NguyenTranBaoNhi.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -71,12 +72,14 @@ return "/images/" + fileName;
         }
 
         // GET: Movies/Create
+        [Authorize(Policy = "QuanTri")]
         public IActionResult Create()
         {
             ViewData["GenreID"] = new SelectList(_context.Genres, "ID", "Name");
             return View();
         }
                 // POST: Movies/Create
+        [Authorize(Policy = "QuanTri")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Movie movie)
@@ -94,6 +97,7 @@ return "/images/" + fileName;
         }
         // GET: Movies/Edit/5
 
+        [Authorize(Policy = "QuanTri")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -111,6 +115,7 @@ return "/images/" + fileName;
         }
 
                 // POST: Movies/Edit/5
+        [Authorize(Policy = "QuanTri")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Movie movie)
@@ -151,6 +156,7 @@ return "/images/" + fileName;
         }
 
         // GET: Movies/Delete/5
+        [Authorize(Policy = "QuanTri")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -170,6 +176,7 @@ return "/images/" + fileName;
         }
 
         // POST: Movies/Delete/5
+        [Authorize(Policy = "QuanTri")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -210,7 +217,7 @@ chiTietHoaDon.MovieObj = movie;
 chiTietHoaDon.SoLuong = 1;
 hoaDon.ChiTietHoaDons.Add(chiTietHoaDon);
 }
-else
+else if (chiTietHoaDon.SoLuong < 99)
 {
 chiTietHoaDon.SoLuong++;
 }
@@ -218,8 +225,38 @@ chiTietHoaDon.SoLuong++;
 hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x => x.SoLuong *
 x.MovieObj.Price);
 HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
-return View(hoaDon);
+// Chuyển sang trang giỏ hàng để tải lại trang không bị cộng thêm vé
+return RedirectToAction(nameof(Cart));
     }
+
+// Xem giỏ hàng
+public ActionResult Cart()
+{
+return View("AddToCart", HttpContext.Session.Get<HoaDon>("HoaDon"));
+}
+
+// Cập nhật số lượng vé của một phim trong giỏ (1 - 99)
+[HttpPost]
+[ValidateAntiForgeryToken]
+public ActionResult UpdateQuantity(int maMovies, int soLuong)
+{
+var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
+var chiTietHoaDon = hoaDon.ChiTietHoaDons.FirstOrDefault(x => x.MaMovie == maMovies);
+if (chiTietHoaDon != null)
+{
+if (!ModelState.IsValid || soLuong < 1 || soLuong > 99)
+{
+TempData["CartError"] = "Số lượng vé phải là số nguyên từ 1 đến 99.";
+}
+else
+{
+chiTietHoaDon.SoLuong = soLuong;
+hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x => x.SoLuong * x.MovieObj.Price);
+HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
+}
+}
+return RedirectToAction(nameof(Cart));
+}
    public ActionResult RemoveFromCart(int maMovies)
 {
 var hoaDon = HttpContext.Session.Get<HoaDon>("HoaDon");
@@ -233,7 +270,7 @@ hoaDon.ChiTietHoaDons.Remove(chiTietHoaDon);
 hoaDon.TongTien = hoaDon.ChiTietHoaDons.Sum(x => x.SoLuong *
 x.MovieObj.Price);
 HttpContext.Session.Set<HoaDon>("HoaDon", hoaDon);
-return View("AddToCart", hoaDon);
+return RedirectToAction(nameof(Cart));
 } 
 public ActionResult Checkout()
 {

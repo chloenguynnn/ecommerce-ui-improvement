@@ -20,9 +20,10 @@ Xây dựng website bán vé xem phim trực tuyến: giới thiệu phim, quả
 
 ## Chức năng
 - Trang chủ giới thiệu phim, lọc theo thể loại
-- Thêm, xem, sửa, xóa phim (có tải ảnh poster)
+- Thêm, xem, sửa, xóa phim (có tải ảnh poster, xếp hạng từ 1 đến 10)
 - Thêm, xem, sửa, xóa thể loại
-- Giỏ hàng: thêm phim (thêm lại để tăng số lượng), xóa phim, tính thành tiền và tổng tiền
+- Phân quyền: ai cũng xem được; chỉ tài khoản quản trị được thêm, sửa, xóa
+- Giỏ hàng: thêm phim, tăng/giảm hoặc nhập số lượng (1-99), xóa phim, tính thành tiền và tổng tiền
 - Đặt vé: nhập và kiểm tra thông tin người nhận, lưu hóa đơn, gửi email thông báo
 - Đăng ký, đăng nhập
 
@@ -45,6 +46,8 @@ ASP-CORE/
 1. Chuẩn bị một SQL Server.
 2. Trong `SourceCode/`, sao chép `appsettings.example.json` thành `appsettings.json`.
 3. Điền chuỗi kết nối `ConnectionStrings:DefaultConnection` và thông tin `Email` của bạn.
+
+4. Điền `Admin:Email` bằng email của tài khoản quản trị, rồi đăng ký và xác nhận tài khoản bằng đúng email đó trước khi công khai website. Nếu không khai báo `Admin:Email`, ứng dụng dùng `Email:Address`.
 
 `appsettings.json` đã được khai báo trong `.gitignore`. Không commit mật khẩu hoặc App Password.
 Trên hosting, đặt cấu hình thật trực tiếp ở môi trường chạy.
