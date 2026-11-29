@@ -1,0 +1,21 @@
+# Cấu hình thật, chứa thông tin nhạy cảm
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+secrets.json
+.env
+*.pubxml
+*.publishsettings
+
+# Build, publish, file tạm
+bin/
+obj/
+publish/
+build-verify/
+.vs/
+*.user
+*.log
+logs/
+*.zip
+*.db
+~$*
