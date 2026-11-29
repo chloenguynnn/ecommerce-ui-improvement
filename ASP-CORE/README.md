@@ -3,7 +3,10 @@
 **Học phần:** Phát triển ứng dụng WEB/TMĐT
 **Giảng viên:** TS Nguyễn Mạnh Tuấn
 
-> Trạng thái: mã nguồn trong `SourceCode/` và báo cáo trong `Report/` chưa được tải lên.
+**Sinh viên:** Nguyễn Trần Bảo Nhi - 31241021234
+**Website:** http://chloenguyen.somee.com
+
+> Báo cáo trong `Report/` chưa được tải lên.
 
 ## Mục tiêu website
 Xây dựng website bán vé xem phim trực tuyến: giới thiệu phim, quản lý phim và thể loại, giỏ hàng và đặt vé.
@@ -19,8 +22,8 @@ Xây dựng website bán vé xem phim trực tuyến: giới thiệu phim, quả
 - Trang chủ giới thiệu phim, lọc theo thể loại
 - Thêm, xem, sửa, xóa phim (có tải ảnh poster)
 - Thêm, xem, sửa, xóa thể loại
-- Giỏ hàng: thêm và xóa phim
-- Đặt hàng (nhập thông tin người nhận) và lưu hóa đơn
+- Giỏ hàng: thêm phim (thêm lại để tăng số lượng), xóa phim, tính thành tiền và tổng tiền
+- Đặt vé: nhập và kiểm tra thông tin người nhận, lưu hóa đơn, gửi email thông báo
 - Đăng ký, đăng nhập
 
 ## Cấu trúc thư mục
@@ -29,11 +32,14 @@ ASP-CORE/
 ├── README.md
 ├── .gitignore
 ├── SourceCode/
+│   ├── Areas/  Controllers/  Data/  Extension/  Migrations/
+│   ├── Models/  Properties/  Validation/  Views/  wwwroot/
+│   ├── Program.cs
+│   ├── 31241021234_NguyenTranBaoNhi.csproj
 │   └── appsettings.example.json
 └── Report/
     └── images/        (ảnh minh chứng)
 ```
-Mã nguồn dự án gồm các phần chính: `Controllers/`, `Models/`, `Views/`, `Data/`, `Migrations/`, `wwwroot/`.
 
 ## Cấu hình cơ sở dữ liệu
 1. Chuẩn bị một SQL Server.
@@ -44,8 +50,9 @@ Mã nguồn dự án gồm các phần chính: `Controllers/`, `Models/`, `Views
 Trên hosting, đặt cấu hình thật trực tiếp ở môi trường chạy.
 
 ## Cách chạy
-Yêu cầu: .NET 10 SDK. Chạy trong thư mục chứa file `.csproj`:
+Yêu cầu: .NET 10 SDK và SQL Server. Từ thư mục gốc của repository:
 ```bash
+cd ASP-CORE/SourceCode
 dotnet restore
 dotnet tool install --global dotnet-ef   # nếu chưa cài
 dotnet ef database update

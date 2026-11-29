@@ -1,0 +1,2 @@
+﻿@model _31241021234_NguyenTranBaoNhi.Models.HoaDon
+<div class="d-flex align-items-center gap-3"><strong>Giỏ hàng:</strong><span>@Model.ChiTietHoaDons.Sum(x => x.SoLuong) vé · @Model.TongTien.ToString("N0") đ</span><a class="btn btn-outline-primary btn-sm" asp-controller="Movies" asp-action="Checkout">Thanh toán</a></div>

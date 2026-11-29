@@ -1,0 +1,33 @@
+﻿@using System.Globalization
+@model IEnumerable<_31241021234_NguyenTranBaoNhi.Models.Movie>
+@{
+    ViewData["Title"] = "Trang chủ";
+    var movies = ViewBag.Movies as IEnumerable<_31241021234_NguyenTranBaoNhi.Models.Movie> ?? Enumerable.Empty<_31241021234_NguyenTranBaoNhi.Models.Movie>();
+    var genres = ViewBag.Genres as IEnumerable<_31241021234_NguyenTranBaoNhi.Models.Genre> ?? Enumerable.Empty<_31241021234_NguyenTranBaoNhi.Models.Genre>();
+    var today = DateTime.Today;
+    var nowShowing = movies.Where(m => m.ReleaseDate.Date >= today && m.ReleaseDate.Date <= today.AddDays(30)).OrderBy(m => m.ReleaseDate).ToList();
+    var comingSoon = movies.Where(m => m.ReleaseDate.Date > today.AddDays(30)).OrderBy(m => m.ReleaseDate).ToList();
+}
+<section id="cinemaHero" class="carousel slide cinema-hero" data-bs-ride="carousel">
+    <div class="carousel-indicators"><button type="button" data-bs-target="#cinemaHero" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Trang chiếu 1"></button><button type="button" data-bs-target="#cinemaHero" data-bs-slide-to="1" aria-label="Trang chiếu 2"></button><button type="button" data-bs-target="#cinemaHero" data-bs-slide-to="2" aria-label="Trang chiếu 3"></button></div>
+    <div class="carousel-inner">
+        @for (var i = 1; i <= 3; i++) {
+            <div class="carousel-item @(i == 1 ? "active" : "")" style="background-image: linear-gradient(90deg,rgba(8,8,13,.92),rgba(8,8,13,.24)), url('/images/banner/banner@(i).jpg')">
+                <div class="container hero-content"><span class="eyebrow">NHI CINEMA · TRẢI NGHIỆM ĐIỆN ẢNH</span><h1>@(i == 1 ? "Chạm vào thế giới điện ảnh" : i == 2 ? "Câu chuyện lớn trên màn ảnh rộng" : "Khoảnh khắc tuyệt vời bắt đầu tại đây")</h1><p>Chọn bộ phim yêu thích và đặt chỗ cho buổi xem tiếp theo của bạn.</p><a class="btn btn-cinema" asp-controller="Movies" asp-action="Index">Xem phim <span>→</span></a></div>
+            </div>
+        }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#cinemaHero" data-bs-slide="prev" aria-label="Trước"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#cinemaHero" data-bs-slide="next" aria-label="Tiếp"><span class="carousel-control-next-icon"></span></button>
+</section>
+<div class="container cinema-content">
+<section class="movie-section">
+    <div class="section-heading"><div><span class="eyebrow">ĐANG CÓ MẶT TẠI RẠP</span><h2>PHIM ĐANG CHIẾU</h2></div><a asp-controller="Movies" asp-action="Index" class="text-link">Tất cả phim →</a></div>
+    <div class="genre-tabs" role="group" aria-label="Lọc phim theo thể loại"><button class="genre-tab active" data-genre="all">Tất cả</button>@foreach (var genre in genres) { <button class="genre-tab" data-genre="@genre.ID">@genre.Name</button> }</div>
+    @if (!nowShowing.Any()) { <div class="empty-state">Hiện chưa có phim đang chiếu. Hãy quay lại sớm nhé!</div> }
+    <div class="row g-4 movie-grid">@foreach (var movie in nowShowing) { <div class="col-6 col-md-4 col-lg-3 movie-card-wrap" data-genre="@(movie.GenreID?.ToString() ?? "")"><article class="movie-card"><a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.ID" class="poster-wrap"><img src="@(string.IsNullOrWhiteSpace(movie.PicturePath) ? "/images/no-image.jpg" : movie.PicturePath)" alt="Áp phích phim @movie.Title" onerror="this.onerror=null;this.src='/images/no-image.jpg';" /><span class="rating-badge">@movie.Rated.ToString("0.#") ★</span><span class="poster-action">Đặt vé</span></a><div class="movie-info"><h3>@movie.Title</h3><p>@(movie.GenreObj?.Name ?? "Đang cập nhật") <span>· @movie.ReleaseDate.ToString("dd/MM/yyyy")</span></p><div class="movie-buy"><strong>@movie.Price.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) đ</strong><a asp-controller="Movies" asp-action="AddToCart" asp-route-id="@movie.ID" class="btn btn-cinema btn-sm">Đặt vé</a></div></div></article></div> }</div>
+</section>
+<section class="movie-section coming-section"><div class="section-heading"><div><span class="eyebrow">SẮP RA MẮT</span><h2>PHIM SẮP CHIẾU</h2></div><a asp-controller="Movies" asp-action="Index" class="text-link">Khám phá →</a></div>
+    @if (!comingSoon.Any()) { <div class="empty-state">Danh sách phim sắp chiếu đang được cập nhật.</div> }
+    <div class="row g-4 movie-grid">@foreach (var movie in comingSoon) { <div class="col-6 col-md-4 col-lg-3 movie-card-wrap" data-genre="@(movie.GenreID?.ToString() ?? "")"><article class="movie-card"><a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.ID" class="poster-wrap"><img src="@(string.IsNullOrWhiteSpace(movie.PicturePath) ? "/images/no-image.jpg" : movie.PicturePath)" alt="Áp phích phim @movie.Title" onerror="this.onerror=null;this.src='/images/no-image.jpg';" /><span class="rating-badge">@movie.Rated.ToString("0.#") ★</span><span class="poster-action">Đặt vé</span></a><div class="movie-info"><h3>@movie.Title</h3><p>@(movie.GenreObj?.Name ?? "Đang cập nhật") <span>· @movie.ReleaseDate.ToString("dd/MM/yyyy")</span></p><div class="movie-buy"><strong>@movie.Price.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) đ</strong><a asp-controller="Movies" asp-action="AddToCart" asp-route-id="@movie.ID" class="btn btn-cinema btn-sm">Đặt vé</a></div></div></article></div> }</div>
+</section></div>
+@section Scripts { <script>document.querySelectorAll('.genre-tab').forEach(tab => tab.addEventListener('click', () => { document.querySelectorAll('.genre-tab').forEach(x => x.classList.remove('active')); tab.classList.add('active'); const genre = tab.dataset.genre; document.querySelectorAll('.movie-card-wrap').forEach(card => card.hidden = genre !== 'all' && card.dataset.genre !== genre); }));</script> }

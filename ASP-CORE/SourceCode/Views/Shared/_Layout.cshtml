@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Nhi Cinema</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_31241021234_NguyenTranBaoNhi.styles.css" asp-append-version="true" />
+</head>
+<body>
+<header><nav class="navbar navbar-expand-lg navbar-dark cinema-nav"><div class="container"><a class="navbar-brand cinema-brand" asp-area="" asp-controller="Home" asp-action="Index"><span class="brand-mark">N</span> NHI <span>CINEMA</span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Mở trình đơn"><span class="navbar-toggler-icon"></span></button><div class="navbar-collapse collapse"><ul class="navbar-nav flex-grow-1"><li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a></li><li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Index">Phim</a></li><li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Genres" asp-action="Index">Thể loại</a></li><li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Index">♧ Giỏ hàng</a></li></ul><partial name="_LoginPartial" /></div></div></nav></header>
+<div class="page-shell"><main role="main" class="pb-5">@RenderBody()</main></div>
+<footer class="cinema-footer"><div class="container text-center">© 2026 – Nguyễn Trần Bảo Nhi – MSSV 31241021234</div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script><script src="~/js/site.js" asp-append-version="true"></script>@await RenderSectionAsync("Scripts", required: false)
+</body></html>
+
