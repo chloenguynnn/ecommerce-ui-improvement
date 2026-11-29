@@ -13,6 +13,16 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+
+// Chỉ tài khoản quản trị được thêm, sửa, xóa phim và thể loại.
+// Email quản trị lấy từ Admin:Email; nếu chưa khai báo thì dùng Email:Address.
+var adminEmail = builder.Configuration["Admin:Email"];
+if (string.IsNullOrWhiteSpace(adminEmail)) adminEmail = builder.Configuration["Email:Address"];
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("QuanTri", policy => policy
+        .RequireAuthenticatedUser()
+        .RequireAssertion(context => !string.IsNullOrWhiteSpace(adminEmail) &&
+            string.Equals(context.User.Identity?.Name, adminEmail, StringComparison.OrdinalIgnoreCase))));
 builder.Services.AddSession(options =>
 {
 options.IdleTimeout = TimeSpan.FromMinutes(100);
@@ -35,6 +45,7 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.UseSession();

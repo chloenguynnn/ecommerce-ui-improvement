@@ -40,7 +40,7 @@ public virtual Genre GenreObj { get; set; }
 public decimal Price { get; set; }
 
 [Display(Name = "Xếp hạng")]
-[Range(1, 5)]
+[Range(1.0, 10.0, ErrorMessage = "Xếp hạng phải từ 1 đến 10")]
 public double Rated { get; set; }
 
 public string PicturePath { get; set; }
