@@ -1,0 +1,4 @@
+﻿@model _31241021234_NguyenTranBaoNhi.Models.Genre
+@{ ViewData["Title"] = "Sửa thể loại"; }
+<div class="container py-5"><div class="cinema-panel p-4 mx-auto" style="max-width:640px"><span class="eyebrow">DANH MỤC</span><h1 class="h2 mt-2">CHỈNH SỬA THỂ LOẠI</h1><hr/><form asp-action="Edit"><div asp-validation-summary="ModelOnly" class="text-danger"></div><input type="hidden" asp-for="ID"/><div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control"/><span asp-validation-for="Name" class="text-danger"></span></div><button type="submit" class="btn btn-cinema">Lưu thay đổi</button> <a asp-action="Index" class="btn btn-outline-light">Quay lại</a></form></div></div>
+@section Scripts { @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} }

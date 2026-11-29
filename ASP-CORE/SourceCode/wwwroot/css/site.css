@@ -1,0 +1,95 @@
+﻿html { font-size: 16px; }
+:root { --night:#0f0f14; --panel:#18181f; --panel2:#202028; --red:#e50914; --muted:#a5a5b0; --line:#30303a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--night); color:#f7f7fa; font-family:'Be Vietnam Pro',sans-serif; min-height:100vh; }
+a { color:inherit; text-decoration:none; }
+.page-shell { min-height:calc(100vh - 150px); }
+.cinema-nav { background:rgba(15,15,20,.96); border-bottom:1px solid #25252d; padding:.85rem 0; }
+.cinema-brand { display:flex; align-items:center; gap:.5rem; color:#fff!important; font-weight:800; letter-spacing:.08em; }
+.cinema-brand>span:last-child { color:var(--red); }
+.brand-mark { width:31px;height:31px;display:grid;place-items:center;background:var(--red);border-radius:9px;font-size:1.15rem; }
+.navbar-nav .nav-link { color:#ddd!important; padding:.7rem 1rem!important; font-size:.92rem; }
+.navbar-nav .nav-link:hover { color:#fff!important; }
+.navbar-toggler { border-color:#555; }
+.cinema-footer { border-top:1px solid var(--line); color:var(--muted); padding:1.5rem 0; font-size:.85rem; }
+.cinema-hero { width:100%; }
+.cinema-hero .carousel-item { height:min(68vh,650px); min-height:420px; background-position:center;background-size:cover;background-color:#25131a; }
+.hero-content { padding-top:clamp(100px,17vh,185px); }
+.eyebrow { color:#f0646c; font-size:.72rem; font-weight:700; letter-spacing:.16em; }
+.hero-content h1 { max-width:690px; margin:1rem 0; font-size:clamp(2.1rem,5vw,4.2rem); font-weight:800; line-height:1.16; }
+.hero-content p { max-width:530px;color:#d4d3d9;font-size:1.05rem;margin-bottom:1.7rem; }
+.btn-cinema { background:var(--red); color:#fff!important; border:1px solid var(--red); border-radius:7px; font-weight:700; padding:.72rem 1.15rem; }
+.btn-cinema:hover { background:#bd0710; border-color:#bd0710; }
+.cinema-content { padding-bottom:3rem; }
+.movie-section { padding-top:3.2rem; }
+.section-heading { display:flex;align-items:end;justify-content:space-between;margin-bottom:1.35rem; }
+.section-heading h2 { font-size:1.45rem;font-weight:800;letter-spacing:.04em;margin:.35rem 0 0; }
+.text-link { color:#f0646c;font-size:.88rem;font-weight:600; }
+.genre-tabs { display:flex;gap:.55rem;overflow-x:auto;padding-bottom:1.4rem;scrollbar-width:thin; }
+.genre-tab { flex:0 0 auto;border:1px solid var(--line);background:transparent;color:#ccc;border-radius:99px;padding:.48rem 1rem;font:inherit;font-size:.82rem; }
+.genre-tab.active,.genre-tab:hover { background:var(--red);border-color:var(--red);color:#fff; }
+.movie-card { height:100%;background:transparent; }
+.poster-wrap { position:relative;display:block;aspect-ratio:2/3;overflow:hidden;border-radius:12px;background:linear-gradient(145deg,#29212a,#101015); }
+.poster-wrap img { width:100%;height:100%;object-fit:cover;transition:transform .35s ease; }
+.movie-card:hover .poster-wrap img { transform:scale(1.055); }
+.poster-wrap:after { content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55)); }
+.rating-badge { position:absolute;z-index:1;top:12px;right:12px;background:rgba(12,12,17,.85);border:1px solid #ffffff30;border-radius:5px;padding:.28rem .48rem;color:#ffd36a;font-size:.76rem;font-weight:700; }
+.poster-action { position:absolute;z-index:2;bottom:18px;left:50%;transform:translate(-50%,12px);opacity:0;background:var(--red);padding:.55rem 1.4rem;border-radius:6px;font-weight:700;white-space:nowrap;transition:.25s; }
+.movie-card:hover .poster-action { opacity:1;transform:translate(-50%,0); }
+.movie-info { padding:.85rem .05rem .2rem; }
+.movie-info h3 { font-size:.98rem;font-weight:700;margin:0 0 .35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.movie-info p { margin:0 0 .7rem;color:var(--muted);font-size:.78rem; }
+.movie-info p span { color:#777782; }
+.movie-buy { display:flex;justify-content:space-between;align-items:center;gap:.3rem; }
+.movie-buy strong { font-size:.88rem;color:#fff; }
+.movie-buy .btn { padding:.4rem .65rem;font-size:.75rem; }
+.coming-section { margin-top:1.2rem; }
+.empty-state { color:var(--muted);padding:1.25rem;background:var(--panel);border-radius:9px; }
+main h1,main h2,main h3,main h4 { color:#fff; }
+main .table { color:#eee;--bs-table-bg:var(--panel);--bs-table-border-color:var(--line); }
+main .table thead th { color:#f0646c; }
+main .form-control,main .form-select { background:#202028;color:#fff;border-color:#3a3a45; }
+main .form-control:focus,main .form-select:focus { background:#202028;color:#fff;border-color:var(--red);box-shadow:0 0 0 .2rem #e5091430; }
+main label,main dt { color:#ddd; }
+main .card,main .cinema-panel { background:var(--panel);border:1px solid var(--line);border-radius:12px;color:#eee; }
+main .text-muted { color:var(--muted)!important; }
+main hr { border-color:var(--line); }
+.btn-primary { background:var(--red);border-color:var(--red); }
+.btn-primary:hover { background:#bd0710;border-color:#bd0710; }
+.btn-outline-primary { color:#ff666d;border-color:#e50914; }
+.btn-outline-primary:hover { background:var(--red);border-color:var(--red); }
+@media(max-width:767.98px) { .cinema-hero .carousel-item{height:55vh;min-height:390px}.hero-content{padding:105px 2rem 0}.hero-content p{font-size:.92rem}.section-heading h2{font-size:1.15rem}.movie-section{padding-top:2.3rem}.movie-info h3{font-size:.86rem}.movie-buy strong{font-size:.78rem}.movie-buy .btn{font-size:.68rem;padding:.35rem .45rem} }
+
+.navbar .text-dark,.navbar .nav-link,.navbar .btn-link { color:#ddd!important; }
+.navbar .btn-link { text-decoration:none; }
+
+
+/* Giao diện sáng Nhi Cinema */
+:root { --night:#f5f5f7; --panel:#ffffff; --panel2:#f0f0f3; --muted:#666672; --line:#dedee4; }
+body { background:#f5f5f7; color:#17171c; }
+.cinema-nav { background:#fff; border-bottom:1px solid #e5e5e9; box-shadow:0 3px 16px #1111110a; }
+.cinema-brand { color:#17171c!important; }
+.navbar-nav .nav-link,.navbar .text-dark,.navbar .nav-link,.navbar .btn-link { color:#34343c!important; }
+.navbar-nav .nav-link:hover,.navbar .btn-link:hover { color:var(--red)!important; }
+.navbar-toggler { border-color:#bbb; }
+.navbar-toggler-icon { filter:invert(1); }
+.cinema-footer { color:#6b6b75; border-top-color:#e1e1e6; }
+.cinema-hero .carousel-item { background-color:#e8e8ed; }
+.hero-content h1,main h1,main h2,main h3,main h4 { color:#17171c; }
+.hero-content p { color:#f4f4f6; text-shadow:0 1px 4px #0008; }
+.movie-info h3,.movie-buy strong { color:#19191f; }
+.movie-info p { color:#686873; }
+.movie-info p span { color:#8a8a94; }
+.poster-wrap { background:linear-gradient(145deg,#e5e5eb,#f8f8fa); }
+.rating-badge { background:#fff;color:#9a6500;border-color:#fff;box-shadow:0 2px 8px #0002; }
+.genre-tab { color:#41414a;background:#fff;border-color:#d7d7de; }
+.empty-state { background:#fff;color:#62626c;border:1px solid #e4e4e9; }
+main .table { color:#25252c;--bs-table-bg:#fff;--bs-table-border-color:#e1e1e6; }
+main .table thead th { color:#b80710; }
+main .form-control,main .form-select { background:#fff;color:#222;border-color:#d0d0d8; }
+main .form-control:focus,main .form-select:focus { background:#fff;color:#222; }
+main label,main dt { color:#41414a; }
+main .card,main .cinema-panel { background:#fff;border-color:#e2e2e8;color:#25252c;box-shadow:0 8px 28px #16161f0a; }
+main hr { border-color:#dedee4; }
+.btn-outline-light { color:#35353e;border-color:#bdbdc6; }
+.btn-outline-light:hover { color:#17171c;background:#eee;border-color:#bdbdc6; }

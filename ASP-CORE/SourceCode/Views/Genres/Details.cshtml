@@ -1,0 +1,3 @@
+﻿@model _31241021234_NguyenTranBaoNhi.Models.Genre
+@{ ViewData["Title"] = "Chi tiết thể loại"; }
+<div class="container py-5"><div class="cinema-panel p-4"><span class="eyebrow">DANH MỤC PHIM</span><h1 class="h2 mt-2">CHI TIẾT THỂ LOẠI</h1><hr/><dl class="row"><dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt><dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd></dl><a asp-action="Edit" asp-route-id="@Model?.ID" class="btn btn-cinema">Sửa thể loại</a> <a asp-action="Index" class="btn btn-outline-light">Quay lại danh sách</a></div></div>
